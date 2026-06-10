@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixIt Egypt - Customer Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div class="profile-section">
+            <img id="fb-customer-avatar" src="https://via.placeholder.com/150" class="profile-avatar" alt="Customer Image">
+            <div class="profile-info">
+                <h3 id="fb-customer-profile-name">Loading...</h3>
+                <p>Premium Client Account</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active"><a href="#">My Dashboard</a></li>
+            <li class="nav-item"><a href="request-tech.html">Request Technician</a></li>
+        </ul>
+
+        <!-- قسم التبديل السفلية بين الواجهات -->
+        <div class="switcher-section">
+            <div class="switcher-title">Switch Portal View</div>
+            <a href="admin.html" class="switcher-btn">👑 Admin View</a>
+            <a href="#" class="switcher-btn current">👤 Customer View</a>
+            <a href="technician.html" class="switcher-btn">🛠️ Technician View</a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Welcome Back, FixIt Service Client</h1>
+        </div>
+
+        <!-- Customer Wallet Indicators Grid -->
+        <div class="cards-grid">
+            <div class="kpi-card success-node">
+                <div class="kpi-title">Active Digital Wallet Balance</div>
+                <div id="fb-customer-wallet" class="kpi-value">EGP 0.00</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Wallet Secondary Display</div>
+                <div id="fb-customer-wallet-view" class="kpi-value">EGP 0.00</div>
+            </div>
+        </div>
+
+        <!-- Live Technician Tracking Node Panel -->
+        <div class="active-job-box">
+            <h3 class="job-header-title">📌 Live Active Order Dispatch Tracker</h3>
+            <div style="background:#f1f5f9; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid var(--accent-indigo);">
+                <h2 id="fb-active-job-title" style="margin-bottom: 0.5rem; color: #0f172a;">No current orders assigned.</h2>
+                <p id="fb-active-job-eta" style="color: var(--text-muted); font-weight: 500;">ETA Tracking Node: Inactive</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs Infrastructure -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+  apiKey: "AIzaSyDge43zDBfEgk24aC77m-tQVo2MMOx1ZPI",
+  authDomain: "fixit-egypt.firebaseapp.com",
+  projectId: "fixit-egypt",
+  storageBucket: "fixit-egypt.firebasestorage.app",
+  messagingSenderId: "226737887812",
+  appId: "1:226737887812:web:37b19d11c621253040fa11",
+  measurementId: "G-7K377G0TJ9"
+};
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="customer-sync.js"></script>
+</body>
+</html>

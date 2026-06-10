@@ -1,0 +1,218 @@
+/* =========================================================================
+   🌐 FIXIT EGYPT - UNIFIED DASHBOARD STYLESHEET
+   ========================================================================= */
+
+:root {
+    --bg-primary: #f8fafc;
+    --bg-sidebar: #0f172a;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --accent-indigo: #4f46e5;
+    --accent-emerald: #10b981;
+    --accent-rose: #ef4444;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Dashboard Layout Structure */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    color: white;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2.5rem;
+    overflow-y: auto;
+}
+
+/* User Profiles inside Sidebar */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #334155;
+}
+
+.profile-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-indigo);
+}
+
+.profile-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.profile-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Navigation Menu */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    display: block;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active a, .nav-item a:hover {
+    background-color: var(--accent-indigo);
+    color: white;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    color: #1e293b;
+}
+
+/* KPI Responsive Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.kpi-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--card-shadow);
+    border-left: 5px solid var(--accent-indigo);
+}
+
+.kpi-card.success-node { border-left-color: var(--accent-emerald); }
+.kpi-card.danger-node { border-left-color: var(--accent-rose); }
+
+.kpi-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* Charts Containers */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.chart-wrapper {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--card-shadow);
+    height: 320px;
+}
+
+.chart-wrapper h3 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+/* Specific Radar/Job Elements for Tech & Customer */
+.active-job-box, .radar-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--card-shadow);
+    margin-top: 1.5rem;
+}
+
+.job-header-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+/* 🔄 PORTAL WORKSPACE SWITCHER STYLES */
+.switcher-section {
+    margin-top: auto; 
+    padding-top: 1.25rem;
+    border-top: 1px solid #334155;
+}
+
+.switcher-title {
+    font-size: 0.7rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.switcher-btn {
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    background: #1e293b;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.switcher-btn:hover {
+    background: #334155;
+    color: #f8fafc;
+}
+
+.switcher-btn.current {
+    background: rgba(79, 70, 229, 0.15);
+    color: #a5b4fc;
+    border: 1px solid rgba(79, 70, 229, 0.3);
+    pointer-events: none;
+}

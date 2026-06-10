@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixIt Egypt - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div class="profile-section">
+            <img id="fb-admin-avatar" src="https://via.placeholder.com/150" class="profile-avatar" alt="Admin Image">
+            <div class="profile-info">
+                <h3 id="fb-admin-name">Loading...</h3>
+                <p id="fb-admin-bio">System Operations</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active"><a href="#">Overview Dashboard</a></li>
+         
+        </ul>
+
+        <!-- 🔄 قسم التبديل السفلية بين الواجهات -->
+        <div class="switcher-section">
+            <div class="switcher-title">Switch Portal View</div>
+            <a href="#" class="switcher-btn current">👑 Admin View</a>
+            <a href="customer.html" class="switcher-btn">👤 Customer View</a>
+            <a href="technician.html" class="switcher-btn">🛠️ Technician View</a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>FixIt Egypt Node: Platform Control Center</h1>
+        </div>
+
+        <!-- Four Main KPI Cards Grid -->
+        <div class="cards-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">Gross Merchandise Value (GMV)</div>
+                <div id="fb-total-sales" class="kpi-value">EGP 0</div>
+            </div>
+            <div class="kpi-card success-node">
+                <div class="kpi-title">Net Platform Share (Cut)</div>
+                <div id="fb-platform-profit" class="kpi-value">EGP 0</div>
+            </div>
+            <div class="kpi-card success-node">
+                <div class="kpi-title">Payment Success Rate</div>
+                <div id="fb-payment-success" class="kpi-value">0%</div>
+            </div>
+            <div class="kpi-card danger-node">
+                <div class="kpi-title">Matching Latency Speed</div>
+                <div id="fb-matching-speed" class="kpi-value">0 Mins</div>
+            </div>
+        </div>
+
+        <!-- Chart Analytics Nodes -->
+        <div class="charts-grid">
+            <div class="chart-wrapper">
+                <h3>Financial Performance (Revenue vs Cost)</h3>
+                <canvas id="adminMultiLineChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <h3>Order Share by Egyptian City Node</h3>
+                <canvas id="adminDoughnutChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase and Chart.js SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // إعدادات اتصال الفايربيز بمشروعكِ الخاص
+       const firebaseConfig = {
+  apiKey: "AIzaSyDge43zDBfEgk24aC77m-tQVo2MMOx1ZPI",
+  authDomain: "fixit-egypt.firebaseapp.com",
+  projectId: "fixit-egypt",
+  storageBucket: "fixit-egypt.firebasestorage.app",
+  messagingSenderId: "226737887812",
+  appId: "1:226737887812:web:37b19d11c621253040fa11",
+  measurementId: "G-7K377G0TJ9"
+};
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="admin-sync.js"></script>
+</body>
+</html>

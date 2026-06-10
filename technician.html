@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixIt Egypt - Technician Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div class="profile-section">
+            <img id="fb-tech-avatar" src="https://via.placeholder.com/150" class="profile-avatar" alt="Tech Image">
+            <div class="profile-info">
+                <h3 id="fb-tech-name">Loading...</h3>
+                <p id="fb-tech-bio">Certified Field Specialist</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active"><a href="#">Technician Hub</a></li>
+           
+        </ul>
+
+        <!-- 🔄 قسم التبديل السفلية بين الواجهات -->
+        <div class="switcher-section">
+            <div class="switcher-title">Switch Portal View</div>
+            <a href="admin.html" class="switcher-btn">👑 Admin View</a>
+            <a href="customer.html" class="switcher-btn">👤 Customer View</a>
+            <a href="#" class="switcher-btn current">🛠️ Technician View</a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Technician Execution Console</h1>
+        </div>
+
+        <!-- Tech Performance Matrix Cards -->
+        <div class="cards-grid">
+            <div class="kpi-card success-node">
+                <div class="kpi-title">Withdrawable Payout Balance</div>
+                <div id="fb-tech-balance" class="kpi-value">EGP 0.00</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Trust & Rating Score</div>
+                <div id="fb-tech-rating" class="kpi-value">0.00 / 5.00</div>
+            </div>
+            <div class="kpi-card success-node">
+                <div class="kpi-title">SLA Dispatch Success Rate</div>
+                <div id="fb-tech-sla" class="kpi-value">0%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Active Authorized Zone</div>
+                <div id="fb-tech-zone" class="kpi-value">Loading Zone...</div>
+            </div>
+        </div>
+
+        <!-- Chart Metrics Container -->
+        <div class="charts-grid" style="grid-template-columns: 1fr;">
+            <div class="chart-wrapper">
+                <h3>Weekly Income Progression Stack (Gross vs Net Node)</h3>
+                <canvas id="techWeeklyBarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Live Incoming Jobs Radar Panel Node -->
+        <div class="radar-container">
+            <h3 class="job-header-title" style="color: var(--accent-rose);">📡 Live Technician Radar - Incoming Emergency Requests</h3>
+            <div style="border: 2px dashed #cbd5e1; padding: 1.5rem; border-radius: 0.5rem; background: #fafafa;">
+                <h2 id="fb-radar-job-title" style="color: #0f172a; margin-bottom: 0.5rem;">Scanning for regional jobs...</h2>
+                <div style="display:flex; gap: 2rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">
+                    <p>Payout Compensation: <span id="fb-radar-job-payout" style="color: var(--accent-emerald); font-weight: 700;">EGP 0</span></p>
+                    <p>Client Entity: <span id="fb-radar-job-client" style="color: #1e293b; font-weight: 600;">None</span></p>
+                    <p>Geographic Location: <span id="fb-radar-job-location" style="color: #1e293b; font-weight: 600;">None</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase and Chart Engine Libraries -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+  apiKey: "AIzaSyDge43zDBfEgk24aC77m-tQVo2MMOx1ZPI",
+  authDomain: "fixit-egypt.firebaseapp.com",
+  projectId: "fixit-egypt",
+  storageBucket: "fixit-egypt.firebasestorage.app",
+  messagingSenderId: "226737887812",
+  appId: "1:226737887812:web:37b19d11c621253040fa11",
+  measurementId: "G-7K377G0TJ9"
+};
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="tech-sync.js"></script>
+</body>
+</html>

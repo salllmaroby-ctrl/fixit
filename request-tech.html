@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixIt Egypt - Request Technician</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* استايل سريع ومميز للفورم يتماشى مع الهوية البصرية للمشروع */
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #1e293b; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 0.95rem; color: #334155; outline: none; transition: border 0.2s; }
+        .form-control:focus { border-color: var(--accent-indigo); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        .submit-btn { background-color: var(--accent-indigo); color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 600; border-radius: 0.5rem; cursor: pointer; width: 100%; transition: background 0.2s; }
+        .submit-btn:hover { background-color: #4338ca; }
+        .status-alert { display: none; padding: 1rem; margin-top: 1rem; border-radius: 0.5rem; font-weight: 500; font-size: 0.9rem; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div class="profile-section">
+            <img id="fb-customer-avatar" src="https://via.placeholder.com/150" class="profile-avatar" alt="Customer Image">
+            <div class="profile-info">
+                <h3 id="fb-customer-profile-name">Loading...</h3>
+                <p>Premium Client Account</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="customer.html">My Dashboard</a></li>
+            <li class="nav-item active"><a href="#">Request Technician</a></li>
+        </ul>
+
+        <!-- قسم التبديل السفلية بين الواجهات -->
+        <div class="switcher-section">
+            <div class="switcher-title">Switch Portal View</div>
+            <a href="admin.html" class="switcher-btn">👑 Admin View</a>
+            <a href="#" class="switcher-btn current">👤 Customer View</a>
+            <a href="technician.html" class="switcher-btn">🛠️ Technician View</a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Request a Certified FixIt Technician</h1>
+        </div>
+
+        <!-- Request Placement Form Workspace Card -->
+        <div class="active-job-box" style="max-width: 600px; margin-top: 0;">
+            <h3 class="job-header-title">🛠️ Dispatch New Order Node</h3>
+            
+            <form id="techRequestForm" onsubmit="handleRequestSubmit(event)">
+                <div class="form-group">
+                    <label for="serviceType">Select Required Maintenance Field</label>
+                    <select id="serviceType" class="form-control" required>
+                        <option value="Emergency Split AC Gas Leakage Fix">Emergency Split AC Gas Leakage Fix</option>
+                        <option value="Plumbing Network Grid Repair">Plumbing Network Grid Repair</option>
+                        <option value="Central Electrical Circuit Maintenance">Central Electrical Circuit Maintenance</option>
+                        <option value="Smart Home Appliance Optimization">Smart Home Appliance Optimization</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobLocation">Geographic Location Node (Egyptian City)</label>
+                    <input type="text" id="jobLocation" class="form-control" value="Cairo Node" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="estimatedCost">Allocated Compensation Cost (EGP)</label>
+                    <input type="number" id="estimatedCost" class="form-control" value="350" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Live Request To Regional Radar</button>
+            </form>
+
+            <div id="statusAlert" class="status-alert"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs Infrastructure -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+  apiKey: "AIzaSyDge43zDBfEgk24aC77m-tQVo2MMOx1ZPI",
+  authDomain: "fixit-egypt.firebaseapp.com",
+  projectId: "fixit-egypt",
+  storageBucket: "fixit-egypt.firebasestorage.app",
+  messagingSenderId: "226737887812",
+  appId: "1:226737887812:web:37b19d11c621253040fa11",
+  measurementId: "G-7K377G0TJ9"
+};
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="request-sync.js"></script>
+</body>
+</html>
